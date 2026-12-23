@@ -39,6 +39,39 @@ input[type="file"] { position: absolute; inline-size: 1px; block-size: 1px; opac
 .empty-state p { color: #777f94; max-width: 500px; line-height: 1.6; margin: 0 0 24px; }
 .empty-state small { color: #a1a7b7; margin-top: 14px; }
 .primary-upload { padding: 13px 22px; }
+.help-grid {
+  width: min(760px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 34px;
+  text-align: left;
+}
+.help-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 78px;
+  padding: 12px;
+  border: 1px solid #e4e6ef;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(28,35,60,.05);
+}
+.help-icon {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #eeecff;
+  color: #5b45cf;
+  font-weight: 800;
+}
+.help-card div { display: flex; flex-direction: column; }
+.help-card strong { font-size: 13px; }
+.help-card small { margin-top: 4px; color: #8b92a5; line-height: 1.35; }
 .loading { color: #5b45cf; font-weight: 700; }
 .error { color: #b42318; background: #fff0ee; border: 1px solid #ffd2cd; border-radius: 8px; padding: 10px 14px; margin-top: 16px; }
 
@@ -110,6 +143,7 @@ input[type="file"] { position: absolute; inline-size: 1px; block-size: 1px; opac
   .presenter-shell { width: 100%; height: calc(100vh - 72px); margin: 0; border: 0; border-radius: 0; }
   .stage { place-items: start center; padding: 12px; }
   .zoom-canvas { min-width: 100%; }
+  .help-grid { grid-template-columns: 1fr; margin-top: 24px; }
   .fullscreen-button span { display: none; }
   .control-bar { grid-template-columns: 1fr auto 1fr; }
   .zoom-controls { display: none; }

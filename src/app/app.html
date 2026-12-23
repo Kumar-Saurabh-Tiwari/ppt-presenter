@@ -35,9 +35,23 @@
         }
         <small>Only .pptx files · processed locally in your browser</small>
         @if (error) { <div class="error">{{ error }}</div> }
+        <div class="help-grid" aria-label="Presentation viewer tips">
+          <div class="help-card">
+            <span class="help-icon">↔</span>
+            <div><strong>Navigate slides</strong><small>Use arrows or the on-screen controls</small></div>
+          </div>
+          <div class="help-card">
+            <span class="help-icon">⛶</span>
+            <div><strong>Present fullscreen</strong><small>Press F or use the Present button</small></div>
+          </div>
+          <div class="help-card">
+            <span class="help-icon">T</span>
+            <div><strong>Recover slide text</strong><small>Text fallback appears for difficult renders</small></div>
+          </div>
+        </div>
       </section>
-    }
-      <section #presenterShell class="presenter-shell" [hidden]="!isLoaded">
+    } @else {
+      <section #presenterShell class="presenter-shell">
         <div class="viewer-header">
           <div class="file-info">
             <span class="file-icon">P</span>
@@ -77,5 +91,6 @@
           </div>
         </div>
       </section>
+    }
   </main>
 </div>
