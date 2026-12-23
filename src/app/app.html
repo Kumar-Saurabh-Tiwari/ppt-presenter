@@ -1,0 +1,81 @@
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark">P</div>
+      <div>
+        <strong>Present</strong>
+        <span>Presentation studio</span>
+      </div>
+    </div>
+    <label class="upload-button">
+      <input type="file" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation" (change)="onFileSelected($event)">
+      <span>Open presentation</span>
+    </label>
+  </header>
+
+  <main class="workspace">
+    @if (!isLoaded) {
+      <section class="empty-state">
+        <div class="upload-art">
+          <div class="sheet sheet-back"></div>
+          <div class="sheet sheet-front">
+            <div class="sheet-icon">P</div>
+            <div class="sheet-lines"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <h1>Bring your presentation to life</h1>
+        <p>Upload a PowerPoint .pptx file to preview, navigate and present it in your browser.</p>
+        @if (isLoading) {
+          <div class="loading">Preparing presentation…</div>
+        } @else {
+          <label class="primary-upload">
+            <input type="file" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation" (change)="onFileSelected($event)">
+            Choose presentation
+          </label>
+        }
+        <small>Only .pptx files · processed locally in your browser</small>
+        @if (error) { <div class="error">{{ error }}</div> }
+      </section>
+    }
+      <section #presenterShell class="presenter-shell" [hidden]="!isLoaded">
+        <div class="viewer-header">
+          <div class="file-info">
+            <span class="file-icon">P</span>
+            <div><strong>{{ fileName }}</strong><small>{{ slideCount }} slides</small></div>
+          </div>
+          <button class="fullscreen-button" (click)="toggleFullscreen()" title="Toggle fullscreen (F)">⛶ <span>Fullscreen</span></button>
+        </div>
+
+        <div class="stage">
+          <div class="zoom-canvas" [style.width.px]="960 * zoom / 100" [style.height.px]="540 * zoom / 100">
+            <div #pptContainer class="ppt-container" [style.zoom]="zoom / 100"></div>
+          </div>
+          @if (showTextFallback && slideTexts[currentSlide - 1]) {
+            <aside class="slide-text-fallback">
+              <strong>Slide text</strong>
+              <pre>{{ slideTexts[currentSlide - 1] }}</pre>
+            </aside>
+          }
+        </div>
+
+        <div class="control-bar">
+          <div class="zoom-controls">
+            <button (click)="changeZoom(-10)" [disabled]="zoom <= 50">−</button>
+            <span>{{ zoom }}%</span>
+            <button (click)="changeZoom(10)" [disabled]="zoom >= 150">+</button>
+          </div>
+          <div class="slide-controls">
+            <button (click)="previous()" [disabled]="currentSlide <= 1" aria-label="Previous slide">‹</button>
+            <span>{{ currentSlide }} / {{ slideCount }}</span>
+            <button (click)="next()" [disabled]="currentSlide >= slideCount" aria-label="Next slide">›</button>
+          </div>
+          <div class="present-actions">
+            <button class="text-toggle" (click)="showTextFallback = !showTextFallback">
+              {{ showTextFallback ? 'Hide text' : 'Show text' }}
+            </button>
+            <button class="present-button" (click)="toggleFullscreen()">Present</button>
+          </div>
+        </div>
+      </section>
+  </main>
+</div>
