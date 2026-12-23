@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { init } from 'pptx-preview';
 import JSZip from 'jszip';
 
@@ -25,6 +25,8 @@ export class App {
   showTextFallback = true;
   private previewer?: PptxPreviewer;
 
+  constructor(private readonly changeDetector: ChangeDetectorRef) {}
+
   async onFileSelected(event: Event): Promise<void> {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
@@ -44,8 +46,10 @@ export class App {
       await this.renderFile(await file.arrayBuffer());
     } catch (cause) {
       console.error('Presentation preview failed', cause);
+      this.isLoaded = false;
       this.error =
         'This presentation could not be previewed. The file may use features unsupported by the in-browser viewer.';
+      this.changeDetector.detectChanges();
     } finally {
       this.isLoading = false;
       input.value = '';
@@ -53,6 +57,8 @@ export class App {
   }
 
   private async renderFile(buffer: ArrayBuffer): Promise<void> {
+    this.isLoaded = true;
+    this.changeDetector.detectChanges();
     if (!this.pptContainer) throw new Error('Viewer not ready');
     this.previewer?.destroy();
     this.pptContainer.nativeElement.replaceChildren();
@@ -71,7 +77,6 @@ export class App {
       throw new Error('No slides were returned by the preview library');
     }
     this.currentSlide = 1;
-    this.isLoaded = true;
   }
 
   private async extractSlideTexts(buffer: ArrayBuffer): Promise<string[]> {
